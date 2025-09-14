@@ -36,6 +36,16 @@ class PathExplorer:
                 matching_lines.append(i)
         return matching_lines
 
+    def move_up(self):
+        """Move up one line in the list"""
+        if self.current_line > 0:
+            self.current_line -= 1
+
+    def move_down(self):
+        """Move down one line in the list"""
+        if self.current_line < len(self.paths) - 1:
+            self.current_line += 1
+
     def jump_to_first_with_prefix(self):
         """Jump to first line with current prefix"""
         current_path = self.paths[self.current_line]
@@ -161,8 +171,12 @@ class PathExplorer:
             if key == ord('q') or key == 27:  # q or ESC to quit
                 break
             elif key == ord('j') or key == curses.KEY_DOWN:
-                self.jump_to_last_with_prefix()
+                self.move_down()
             elif key == ord('k') or key == curses.KEY_UP:
+                self.move_up()
+            elif key == ord('J'):  # Shift+j - jump to last with prefix
+                self.jump_to_last_with_prefix()
+            elif key == ord('K'):  # Shift+k - jump to first with prefix
                 self.jump_to_first_with_prefix()
             elif key == ord('l') or key == curses.KEY_RIGHT:
                 self.increase_depth()
