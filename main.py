@@ -197,7 +197,14 @@ def main():
 
     try:
         with open(file_path, 'r') as f:
-            paths = [line.strip() for line in f if line.strip()]
+            paths = []
+            for line in f:
+                line = line.strip()
+                if line:
+                    # Strip leading "- " prefix (markdown list format)
+                    if line.startswith('- '):
+                        line = line[2:]
+                    paths.append(line)
     except Exception as e:
         print(f"Error reading file: {e}")
         sys.exit(1)
